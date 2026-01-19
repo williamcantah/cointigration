@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Research Methods</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="William Godfred Cantah (Ph.D)" />
+    <meta name="date" content="2026-01-19" />
+    <script src="libs/header-attrs-2.30/header-attrs.js"></script>
+    <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
+    <link href="libs/panelset-0.3.0/panelset.css" rel="stylesheet" />
+    <script src="libs/panelset-0.3.0/panelset.js"></script>
+    <link rel="stylesheet" href="css/style2_ucc_embedded.css" type="text/css" />
+    <link rel="stylesheet" href="css/rutgers-fonts.css" type="text/css" />
+  </head>
+  <body>
+    <textarea id="source">
+
+
+
+
+
+
+
+class: title-slide, middle
+background-image: url(fig/pg.png)
+background-position:center
+background-size: contain
+
+# **Research Methods**
+### Applied Macroeconomic Research Methods
+### 
+
+.directorate[
+William Godfred Cantah (Ph.D) 
+Department of Data Science and Economic Policy 
+School of Economics, UCC
+]
+
+
+---
+layout: true
+background-image: url(fig/pg.png)
+background-size: contain
+background-position: center
+
+
+---
+layout: true
+background-image: url(fig/pg.png)
+background-size: contain
+background-position: center
+---
+---
+class: inverse center middle
+
+# &lt;p style="font-size:60px; font-weight:bold"&gt;Integration, Cointegration &amp; Error-Correction
+
+
+---
+# The Illusion of Connections: The Peril of Spurious Regression
+&lt;div style= "font-size: 28px;"&gt;
+
+.center[&lt;img src="img2/ci1.png" width="100%"/&gt;]
+
+---
+# Why We Need Cointegration
+&lt;div style= "font-size: 28px;"&gt;
+--
+.pull-left[
+- Economic theories imply *"Long-Run Equilibrium"* where variables shouldnt drift appart forever. 
+
+- Some theoretical examples include:
+  - .my-coral[Purchasing Power Parity (PPP)]: Exchange Rates and Price levels tend to move together
+  
+  - .my-coral[Permanent Income Hypothesis]: Consumption and income share a trend.
+  
+  - .my-coral[Money Demand]: Money supply, prices and income are linked
+]
+
+--
+.pull-right[
+.center[&lt;img src="img2/cr2.png" width="100%"/&gt;]
+
+The figure shows that while the exchange rate (red) and price ratio (blue) fluctuate individually, they exhibit a tethered relationship over the long run.
+]
+
+---
+# Finding Equilibrium in Chaos
+&lt;div style= "font-size: 27px;"&gt;
+
+
+- Two or more non-stationary `\(I(1)\)` series are .my-coral[***cointegrated***] if a linear combination of them is staionary, `\(I(0)\)`. 
+
+- i.e., Despite being individually non-stationary, they share a common stochastic trend and cannot drift arbitrarily far apart. 
+
+.center[&lt;img src="img2/cr4.png" width="100%"/&gt;]
+
+---
+# Finding Equilibrium in Chaos
+&lt;div style= "font-size: 27px;"&gt;
+
+.center[&lt;img src="img2/cr3.png" width="85%"/&gt;]
+
+
+
+---
+# Choosing the Right Test for Cointegration
+&lt;div style= "font-size: 27px;"&gt;
+
+.center[&lt;img src="img2/cr5.png" width="100%"/&gt;]
+
+
+
+---
+# The Engle-Granger Two-Step Method
+&lt;div style= "font-size: 27px;"&gt;
+
+.center[&lt;img src="img2/cr6.png" width="100%"/&gt;]
+
+---
+# The Engle-Granger Two-Step Method
+&lt;div style= "font-size: 27px;"&gt;
+.center[&lt;img src="img2/cc1.png" width="100%"/&gt;]
+
+---
+# The Johansen System Approach
+&lt;div style= "font-size: 25px;"&gt;
+
+- Unlike Engel-Granger, the .my-coral[Johansen] procedure models all variables as endogenous within a .my-coral[Vector AutoRegressive (VAR)] framework, which is then reformulated as a .my-coral[Vector Error Correction Model (VECM)].
+.center[&lt;img src="img2/cr7.png" width="60%"/&gt;]
+- .my-coral[***The Test Statistics***]
+  - ***Trace Statistics:*** Test `\(H_0:\)` rank is `\(r\)` against `\(H_1:\)` is `\(&gt;r\)`
+  - ***Maximum Eigenvalue Statistics:*** Test `\(H_0:\)` rank is `\(r\)` against `\(H_1:\)` rank is `\(r+1\)`
+  
+.center[&lt;img src="img2/cr8.png" width="100%"/&gt;]
+
+---
+# The Johansen System Approach
+&lt;div style= "font-size: 25px;"&gt;
+
+--
+
+- The Johansen approach is a multivariate procedure that is based on the maximum likelihood estimation. 
+.center[&lt;img src="img2/cc2.png" width="100%"/&gt;]
+
+---
+# The ARDL Bounds Testing Approach
+&lt;div style= "font-size: 26px;"&gt;
+
+--
+
+- This is a more Flexible Alternative that was developed by Pesaran, Shin, and Smith (2001). 
+- The ARDL framework provides a powerful method for testing cointegration in a single-equation setup, even when the regressors have different orders of integration. 
+.center[&lt;img src="img2/cc3a.png" width="70%"/&gt;]
+
+
+---
+.center[&lt;img src="img2/cc3.png" width="80%"/&gt;]
+
+.center[&lt;img src="img2/cc3ab.png" width="90%"/&gt;]
+
+---
+# A Comparative Guide to Cointegration Test
+&lt;table style='width:100%; font-size: 16px;'&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Feature &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Engle–Granger (EG) &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Johansen &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; ARDL / Bounds Test &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Model Type &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Single Equation &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; System (VAR/VECM) &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Single Equation &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Required Integration Order &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; All variables must be I(1). &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; All variables must be I(1). &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Variables can be I(0) or I(1). &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Endogeneity &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Assumes weak exogeneity of regressors.&lt;br&gt;Prone to bias. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Explicitly models all variables as endogenous. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Allows for endogeneity to be partially addressed through lag structure. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; No. of Coint. Vectors &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Can only identify one. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Can identify up to k−1 vectors. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Identifies one relationship. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Sample Size Performance &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Can be biased in small samples. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Best suited for larger samples. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Robust and performs well in small samples. &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Primary Use Case &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Quick, intuitive first-look at a bivariate relationship. &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Analyzing multi-variable systems with feedback effects (e.g., macro models). &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Models with a clear dependent variable and potentially mixed integration orders. &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+
+---
+# Error Correction Model (ECM)
+&lt;div style= "font-size: 28px;"&gt;
+
+--
+
+- .my-coral[The Granger Representation Theorem] indicates that once cointegration exists, then there must be an ECM which restores deviations from long run equilibrium. 
+
+.center[&lt;img src="img2/cc4.png" width="100%"/&gt;]
+
+---
+# The VECM
+&lt;div style= "font-size: 28px;"&gt;
+
+.center[&lt;img src="img2/cc5.png" width="100%"/&gt;]
+
+---
+# ARDL Modeling Approach 
+.center[&lt;img src="img2/cc6.png" width="100%"/&gt;]
+.center[&lt;img src="img2/cc6b.png" width="100%"/&gt;]
+
+---
+# Robust Single-Equation Estimators
+.center[&lt;img src="img2/cc7.png" width="100%"/&gt;]
+
+---
+# Decision Framework for Cointegration Analysis
+.center[&lt;img src="img2/cc8.png" width="90%"/&gt;]
+
+---
+# Takeaways and Best Practices
+.center[&lt;img src="img2/cc9.png" width="100%"/&gt;]
+
+
+
+---
+# Estimating E-G Two step in R
+.pull-left[
+- Lets estimate the The Keynesian Consumption Function using the E-G two step method.
+
+`$$C_t = \alpha + \beta Y_t + u_t$$`
+
+``` r
+# Install necessary packages if not already installed
+if(!require(tseries)) install.packages("tseries")
+if(!require(readxl)) install.packages("readxl")
+
+library(tseries)
+library(readxl)
+library(urca)
+data &lt;- read_excel("data.xlsx")
+# Adjust 'start' and 'frequency' if your data is not quarterly starting in 1993
+lcons &lt;- ts(data$LCONS, start=c(1993, 1), frequency=4)
+lgdp  &lt;- ts(data$LGDP, start=c(1993, 1), frequency=4)
+#par(mfrow = c(1,2))
+#plot(data$LCONS, type = "l", main = "LCONS (Consumption)", ylab = "LCONS")
+#plot(data$LGDP, type = "l", main = "LGDP (Income)", ylab = "LGDP")
+#par(mfrow = c(1,1))
+```
+]
+
+.pull-right[
+![](Week5_files/figure-html/unnamed-chunk-3-1.png)&lt;!-- --&gt;
+]
+
+
+---
+# Estimating E-G Two step in R
+.pull-left[
+- Test for Unit Roots (ADF)
+
+``` r
+adf_lcons &lt;- ur.df(data$LCONS, type = "trend", selectlags = "AIC")
+adf_lgdp &lt;- ur.df(data$LGDP, type = "trend", selectlags = "AIC")
+adf_d_lcons &lt;- ur.df(diff(data$LCONS), type = "drift", selectlags = "AIC")
+adf_d_lgdp &lt;- ur.df(diff(data$LGDP), type = "drift", selectlags = "AIC")
+```
+]
+
+.pull-right[
+
+```
+## 
+## ############################################### 
+## # Augmented Dickey-Fuller Test Unit Root Test # 
+## ############################################### 
+## 
+## Test regression trend 
+## 
+## 
+## Call:
+## lm(formula = z.diff ~ z.lag.1 + 1 + tt + z.diff.lag)
+## 
+## Residuals:
+##       Min        1Q    Median        3Q       Max 
+## -0.047538 -0.015481  0.001575  0.013644  0.084632 
+## 
+## Coefficients:
+##               Estimate Std. Error t value Pr(&gt;|t|)   
+## (Intercept)  0.6309578  0.2188629   2.883  0.00468 **
+## z.lag.1     -0.1663343  0.0585784  -2.840  0.00532 **
+## tt           0.0015131  0.0005253   2.880  0.00472 **
+## z.diff.lag  -0.2045312  0.0905978  -2.258  0.02581 * 
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.02352 on 118 degrees of freedom
+## Multiple R-squared:  0.1433,	Adjusted R-squared:  0.1216 
+## F-statistic: 6.581 on 3 and 118 DF,  p-value: 0.0003758
+## 
+## 
+## Value of test-statistic is: -2.8395 11.4285 4.1655 
+## 
+## Critical values for test statistics: 
+##       1pct  5pct 10pct
+## tau3 -3.99 -3.43 -3.13
+## phi2  6.22  4.75  4.07
+## phi3  8.43  6.49  5.47
+```
+]
+
+
+---
+# Estimating E-G Two step in R
+.pull-left[
+
+``` r
+summary(adf_lgdp)
+```
+
+```
+## 
+## ############################################### 
+## # Augmented Dickey-Fuller Test Unit Root Test # 
+## ############################################### 
+## 
+## Test regression trend 
+## 
+## 
+## Call:
+## lm(formula = z.diff ~ z.lag.1 + 1 + tt + z.diff.lag)
+## 
+## Residuals:
+##       Min        1Q    Median        3Q       Max 
+## -0.036495 -0.008246  0.000645  0.007983  0.036327 
+## 
+## Coefficients:
+##               Estimate Std. Error t value Pr(&gt;|t|)
+## (Intercept)  0.2480767  0.1543977   1.607    0.111
+## z.lag.1     -0.0480085  0.0309955  -1.549    0.124
+## tt           0.0005360  0.0003254   1.647    0.102
+## z.diff.lag  -0.0052605  0.0940980  -0.056    0.956
+## 
+## Residual standard error: 0.01408 on 118 degrees of freedom
+## Multiple R-squared:  0.0281,	Adjusted R-squared:  0.003392 
+## F-statistic: 1.137 on 3 and 118 DF,  p-value: 0.337
+## 
+## 
+## Value of test-statistic is: -1.5489 16.6455 1.6648 
+## 
+## Critical values for test statistics: 
+##       1pct  5pct 10pct
+## tau3 -3.99 -3.43 -3.13
+## phi2  6.22  4.75  4.07
+## phi3  8.43  6.49  5.47
+```
+]
+
+.pull-right[
+
+```
+## 
+## ############################################### 
+## # Augmented Dickey-Fuller Test Unit Root Test # 
+## ############################################### 
+## 
+## Test regression drift 
+## 
+## 
+## Call:
+## lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+## 
+## Residuals:
+##      Min       1Q   Median       3Q      Max 
+## -0.05397 -0.01517  0.00238  0.01228  0.08517 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept)  0.013000   0.002505   5.191 8.83e-07 ***
+## z.lag.1     -1.494853   0.143190 -10.440  &lt; 2e-16 ***
+## z.diff.lag   0.154852   0.089386   1.732   0.0858 .  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.02357 on 118 degrees of freedom
+## Multiple R-squared:  0.6631,	Adjusted R-squared:  0.6574 
+## F-statistic: 116.1 on 2 and 118 DF,  p-value: &lt; 2.2e-16
+## 
+## 
+## Value of test-statistic is: -10.4397 54.5254 
+## 
+## Critical values for test statistics: 
+##       1pct  5pct 10pct
+## tau2 -3.46 -2.88 -2.57
+## phi1  6.52  4.63  3.81
+```
+]
+
+
+---
+# Estimating E-G Two step in R
+&lt;div style= "font-size: 18px;"&gt;
+.pull-left[
+
+``` r
+summary(adf_d_lgdp)
+```
+
+```
+## 
+## ############################################### 
+## # Augmented Dickey-Fuller Test Unit Root Test # 
+## ############################################### 
+## 
+## Test regression drift 
+## 
+## 
+## Call:
+## lm(formula = z.diff ~ z.lag.1 + 1 + z.diff.lag)
+## 
+## Residuals:
+##       Min        1Q    Median        3Q       Max 
+## -0.037337 -0.008009  0.000204  0.007160  0.038326 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept)  0.01109    0.00193   5.743 7.36e-08 ***
+## z.lag.1     -1.03710    0.13209  -7.851 2.10e-12 ***
+## z.diff.lag   0.01124    0.09353   0.120    0.905    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.01424 on 118 degrees of freedom
+## Multiple R-squared:  0.5101,	Adjusted R-squared:  0.5018 
+## F-statistic: 61.42 on 2 and 118 DF,  p-value: &lt; 2.2e-16
+## 
+## 
+## Value of test-statistic is: -7.8514 30.8292 
+## 
+## Critical values for test statistics: 
+##       1pct  5pct 10pct
+## tau2 -3.46 -2.88 -2.57
+## phi1  6.52  4.63  3.81
+```
+
+``` r
+# Estimate the long-run model: LCONS = Beta0 + Beta1 * LGDP + u
+long_run_model &lt;- lm(LCONS ~ LGDP, data = data)
+# Extract residuals
+```
+]
+
+.pull-right[
+
+``` r
+residuals_lr &lt;- residuals(long_run_model)
+print(summary(long_run_model))
+```
+
+```
+## 
+## Call:
+## lm(formula = LCONS ~ LGDP, data = data)
+## 
+## Residuals:
+##       Min        1Q    Median        3Q       Max 
+## -0.040606 -0.015649 -0.003617  0.012240  0.082830 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept) -0.501403   0.031508  -15.91   &lt;2e-16 ***
+## LGDP         0.850823   0.005574  152.65   &lt;2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.02342 on 122 degrees of freedom
+## Multiple R-squared:  0.9948,	Adjusted R-squared:  0.9947 
+## F-statistic: 2.33e+04 on 1 and 122 DF,  p-value: &lt; 2.2e-16
+```
+
+``` r
+adf_test &lt;- ur.df(residuals_lr, type = "trend", selectlags = "AIC")
+```
+]
+
+---
+# Estimating E-G Two step in R
+&lt;div style= "font-size: 18px;"&gt;
+.pull-left[
+
+``` r
+summary(adf_test)
+```
+
+```
+## 
+## ############################################### 
+## # Augmented Dickey-Fuller Test Unit Root Test # 
+## ############################################### 
+## 
+## Test regression trend 
+## 
+## 
+## Call:
+## lm(formula = z.diff ~ z.lag.1 + 1 + tt + z.diff.lag)
+## 
+## Residuals:
+##       Min        1Q    Median        3Q       Max 
+## -0.040528 -0.015379  0.000475  0.012275  0.076482 
+## 
+## Coefficients:
+##               Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept) -5.070e-04  3.710e-03  -0.137    0.892    
+## z.lag.1     -4.547e-01  8.935e-02  -5.089 1.38e-06 ***
+## tt           5.506e-06  5.174e-05   0.106    0.915    
+## z.diff.lag  -1.969e-02  9.235e-02  -0.213    0.832    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.0201 on 118 degrees of freedom
+## Multiple R-squared:  0.2307,	Adjusted R-squared:  0.2112 
+## F-statistic:  11.8 on 3 and 118 DF,  p-value: 8.171e-07
+## 
+## 
+## Value of test-statistic is: -5.0889 8.6467 12.9581 
+## 
+## Critical values for test statistics: 
+##       1pct  5pct 10pct
+## tau3 -3.99 -3.43 -3.13
+## phi2  6.22  4.75  4.07
+## phi3  8.43  6.49  5.47
+```
+]
+
+.pull-right[
+
+``` r
+# =======================================================
+# STEP 2: Short Run Equation (Error Correction Model)
+# =======================================================
+
+# Create differenced variables (Change in LCONS and LGDP)
+d_lcons &lt;- diff(data$LCONS)
+d_lgdp  &lt;- diff(data$LGDP)
+
+# Create the Error Correction Term (ECT)
+# This is the lagged residual from the long run model
+# We remove the last residual because 'diff' removes the first row of data
+ect_lagged &lt;- residuals_lr[1:(length(residuals_lr)-1)]
+
+# Combine into a new dataframe for the Short Run model
+# Note: Lengths must match (n-1 observations)
+ecm_data &lt;- data.frame(
+  dLCONS = d_lcons,
+  dLGDP  = d_lgdp,
+  ECT    = ect_lagged
+)
+
+# Estimate the ECM: dLCONS = alpha + delta * dLGDP + gamma * ECT(-1)
+short_run_model &lt;- lm(dLCONS ~ dLGDP + ECT, data = ecm_data)
+```
+]
+
+
+---
+# Estimating E-G Two step in R
+&lt;div style= "font-size: 18px;"&gt;
+.pull-left[
+
+``` r
+print(summary(short_run_model))
+```
+
+```
+## 
+## Call:
+## lm(formula = dLCONS ~ dLGDP + ECT, data = ecm_data)
+## 
+## Residuals:
+##       Min        1Q    Median        3Q       Max 
+## -0.038166 -0.015418  0.000699  0.011861  0.077233 
+## 
+## Coefficients:
+##               Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept)  0.0004656  0.0022701   0.205    0.838    
+## dLGDP        0.8008491  0.1286780   6.224 7.38e-09 ***
+## ECT         -0.4630290  0.0774532  -5.978 2.38e-08 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.01995 on 120 degrees of freedom
+## Multiple R-squared:  0.3746,	Adjusted R-squared:  0.3642 
+## F-statistic: 35.94 on 2 and 120 DF,  p-value: 5.877e-13
+```
+
+``` r
+dw&lt;-lmtest::dwtest(short_run_model)
+```
+]
+
+.pull-right[
+
+```
+## 
+## 	Durbin-Watson test
+## 
+## data:  short_run_model
+## DW = 2.0271, p-value = 0.5413
+## alternative hypothesis: true autocorrelation is greater than 0
+```
+
+
+``` r
+lmtest::bptest(short_run_model)
+```
+
+```
+## 
+## 	studentized Breusch-Pagan test
+## 
+## data:  short_run_model
+## BP = 2.9633, df = 2, p-value = 0.2273
+```
+]
+
+---
+# Bounds Testing Approach in R
+
+``` r
+library(dLagM)
+library(modelsummary)
+library(readxl)
+
+
+#"LCPI", "LM2", "LGDP", "LER"
+
+CPS1&lt;- ardlBound(data = data, formula = LCPI~LM2+LGDP+LER,  
+                 case = 2, p = 2,  
+                 remove = NULL, autoOrder = TRUE, HAC = TRUE,
+                 ic = c("BIC"), max.p = 4, 
+                 max.q = 4, ECM = TRUE, stability = TRUE)
+modelsummary( CPS1$ARDL.model, output = "CPS11.docx", fmt = 4, estimate = "estimate", statistic = "std.error", conf_level = 0.90,
+              exponentiate = FALSE, stars = TRUE, shape = term + statistic ~ model)
+```
+
+---
+# Johansen Cointegration Test in R
+
+``` r
+library(readxl)
+library(urca)
+library(vars)
+library(tseries)
+
+# ==========================================
+# 1. LOAD AND PREPARE DATA
+# ==========================================
+
+file_path  &lt;- "data.xlsx"
+sheet_name &lt;- "Sheet1"  # change/remove if your data is on a different sheet
+
+# Read Excel (robust to whether sheet_name is used)
+data &lt;- tryCatch(
+  read_excel(file_path, sheet = sheet_name),
+  error = function(e) read_excel(file_path)
+)
+
+# Ensure required columns exist
+needed_cols &lt;- c("LCPI", "LM2", "LGDP", "LER")
+missing_cols &lt;- setdiff(needed_cols, names(data))
+if (length(missing_cols) &gt; 0) {
+  stop(paste("Missing columns in Excel:", paste(missing_cols, collapse = ", ")))
+}
+
+# Select variables for the system (2-variable example)
+vecm_data &lt;- data[, needed_cols]
+
+# Coerce to numeric (in case Excel imported as character)
+vecm_data[] &lt;- lapply(vecm_data, function(x) as.numeric(x))
+
+# Drop missing rows
+vecm_data &lt;- na.omit(vecm_data)
+
+# Build ts object
+# If you have a 'date' column, we derive start year/month; otherwise fallback to 2005-01
+if ("date" %in% names(data)) {
+  d &lt;- as.Date(data$date)
+  d &lt;- d[!is.na(d)]
+  if (length(d) &gt; 0) {
+    d0 &lt;- min(d)
+    start_year  &lt;- as.integer(format(d0, "%Y"))
+    start_month &lt;- as.integer(format(d0, "%m"))
+  } else {
+    start_year &lt;- 2005; start_month &lt;- 1
+  }
+} else {
+  start_year &lt;- 2005; start_month &lt;- 1
+}
+
+ts_data &lt;- ts(vecm_data, start = c(start_year, start_month), frequency = 12)
+
+cat("\n--- DATA SUMMARY ---\n")
+print(start(ts_data)); print(end(ts_data))
+print(colnames(ts_data))
+
+# ==========================================
+# 2. LAG SELECTION (UNDERLYING VAR IN LEVELS)
+# ==========================================
+
+lag_selection &lt;- VARselect(ts_data, lag.max = 10, type = "const")
+
+cat("\n--- LAG SELECTION CRITERIA ---\n")
+print(lag_selection$selection)
+
+# Schwarz Criterion (SC) for parsimony (as in your script)
+optimal_lag &lt;- as.integer(lag_selection$selection["SC(n)"])
+
+# ca.jo requires K (lag order in LEVELS) and must be at least 2
+K_use &lt;- max(2L, optimal_lag)
+
+cat(paste0("\nOptimal Lag (SC) = ", optimal_lag,
+           " | Using K = ", K_use, " in ca.jo()\n"))
+
+# ==========================================
+# 3. JOHANSEN COINTEGRATION TEST
+# ==========================================
+
+johansen_test &lt;- ca.jo(
+  ts_data,
+  type  = "trace",
+  ecdet = "const",
+  K     = K_use,
+  spec  = "transitory"
+)
+
+cat("\n--- JOHANSEN COINTEGRATION TEST (TRACE) ---\n")
+print(summary(johansen_test))
+
+# OPTIONAL: automatically suggest rank using 5% critical values (trace test)
+# This is a mechanical rule; you can override r below if needed.
+teststat &lt;- johansen_test@teststat
+cval5    &lt;- johansen_test@cval[, "5pct"]
+r_auto   &lt;- sum(teststat &gt; cval5)
+r_auto   &lt;- min(r_auto, ncol(ts_data) - 1L)
+
+cat(paste0("\nSuggested rank (auto, 5% rule) r = ", r_auto, "\n"))
+
+# Set cointegrating rank (override if you prefer)
+r &lt;- r_auto  # change to r_auto if you want: r &lt;- r_auto
+
+# ==========================================
+# 4. VECM ESTIMATION (LONG &amp; SHORT RUN)
+# ==========================================
+
+vecm_est &lt;- cajorls(johansen_test, r = r)
+
+cat("\n=======================================================\n")
+cat(" LONG RUN COINTEGRATING VECTOR (Beta)\n")
+cat(" (Normalized on the first variable)\n")
+cat("=======================================================\n")
+print(vecm_est$beta)
+
+cat("\n=======================================================\n")
+cat(" SHORT RUN ESTIMATION (ECM) WITH STANDARD ERRORS\n")
+cat("=======================================================\n")
+
+# cajorls returns OLS objects for each equation in $rlm
+# Printing summary gives coefficients, SE, t-stats, p-values
+print(summary(vecm_est$rlm))
+
+cat("\n--- Quick Interpretation ---\n")
+cat("Look for the error-correction term (often named 'ect1' or similar).\n")
+cat("For stable adjustment, it is typically NEGATIVE and statistically significant.\n")
+
+# ==========================================
+# 5. POST-ESTIMATION DIAGNOSTICS (ON vec2var)
+# ==========================================
+
+# Convert VECM to VAR in levels
+vecm_as_var &lt;- vec2var(johansen_test, r = r)
+
+cat("\n--- POST-ESTIMATION TESTS ---\n")
+
+# Serial correlation (Portmanteau)
+serial_test &lt;- serial.test(vecm_as_var, lags.pt = 12, type = "PT.asymptotic")
+cat("\n1) Serial Correlation Test:\n")
+print(serial_test)
+
+# Normality (Jarque-Bera)
+norm_test &lt;- normality.test(vecm_as_var, multivariate.only = TRUE)
+cat("\n2) Normality Test (multivariate):\n")
+print(norm_test)
+
+# ARCH (heteroskedasticity)
+arch_test &lt;- arch.test(vecm_as_var, lags.multi = 5)
+cat("\n3) ARCH Test (multivariate):\n")
+print(arch_test)
+
+# ==========================================
+# 6. STABILITY CHECK (FIXED FOR vec2var)
+# ==========================================
+
+# NOTE: vars::roots() only accepts 'varest' objects (from VAR()),
+# but vec2var() produces a 'vec2var' object. We therefore compute the
+# eigenvalues of the companion matrix directly using vecm_as_var$A.
+
+companion_roots_vec2var &lt;- function(obj, modulus = TRUE) {
+  if (!inherits(obj, "vec2var")) stop("Provide a 'vec2var' object from vars::vec2var().")
+  
+  A_list &lt;- obj$A                 # list of VAR coefficient matrices A1..Ap
+  p &lt;- length(A_list)
+  A_list &lt;- lapply(A_list, as.matrix)
+  
+  K &lt;- nrow(A_list[[1]])          # number of endogenous variables
+  
+  # Build companion matrix
+  top &lt;- do.call(cbind, A_list)
+  
+  if (p == 1) {
+    comp &lt;- top
+  } else {
+    comp &lt;- rbind(
+      top,
+      cbind(diag(K * (p - 1)), matrix(0, nrow = K * (p - 1), ncol = K))
+    )
+  }
+  
+  eig &lt;- eigen(comp, only.values = TRUE)$values
+  if (modulus) Mod(eig) else eig
+}
+
+model_roots &lt;- companion_roots_vec2var(vecm_as_var, modulus = TRUE)
+
+cat("\n=======================================================\n")
+cat(" STABILITY CHECK RESULTS (companion eigenvalue moduli)\n")
+cat("=======================================================\n")
+print(model_roots)
+
+if (all(model_roots &lt; 1)) {
+  cat("\nResult: SYSTEM IS STABLE (All roots &lt; 1)\n")
+} else {
+  cat("\nResult: SYSTEM IS UNSTABLE (At least one root &gt;= 1)\n")
+}
+
+# Plot (optional)
+if (interactive()) dev.new()
+barplot(model_roots,
+        ylim = c(0, max(1.15, max(model_roots) * 1.05)),
+        main = "Companion-matrix eigenvalue moduli (stability)",
+        ylab = "Modulus",
+        xlab = "Root index")
+
+abline(h = 1, col = "red", lwd = 2, lty = 2)
+text(x = 0.5, y = 1.05, labels = "Stability threshold (1.0)", col = "red", adj = 0, cex = 0.8)
+box()
+```
+
+---
+# DOLS
+
+``` r
+# ==============================================================================
+# Multivariate DOLS Estimation: LCPI ~ LM2 + LGDP + LER
+# ==============================================================================
+
+# 1. Install and Load Packages
+# ------------------------------------------------------------------------------
+if(!require(readxl)) install.packages("readxl")
+if(!require(cointReg)) install.packages("cointReg")
+if(!require(tseries)) install.packages("tseries")
+
+library(readxl)
+library(cointReg)
+library(tseries)
+
+# 2. Load and Prepare Data
+# ------------------------------------------------------------------------------
+# Read the Excel file (ensure it's in your working directory)
+data &lt;- read_excel("data.xlsx")
+
+# Define Variables
+# Dependent Variable (Y): Prices (LCPI)
+y_var &lt;- as.matrix(data$LCPI)
+
+# Independent Variables (X): Money Supply, Income, Exchange Rate
+# We combine them into a single matrix
+x_var &lt;- as.matrix(data[, c("LM2", "LGDP", "LER")])
+
+# 3. Estimate Multivariate DOLS
+# ------------------------------------------------------------------------------
+# cointRegD automatically handles the leads and lags for the difference terms
+# kernel = "ba" (Bartlett) and bandwidth = "and" (Andrews) provide HAC standard errors
+
+dols_multi &lt;- cointRegD(x = x_var, 
+                        y = y_var,
+                        n.lead = NULL, # Automatic selection
+                        n.lag = NULL,  # Automatic selection 
+                        info.crit = "AIC",
+                        kernel = "ba", 
+                        bandwidth = "and")
+
+# 4. Print Long Run Estimates (Publishable)
+# ------------------------------------------------------------------------------
+cat("\n--- Multivariate DOLS Long Run Results ---\n")
+# The 'theta' values are your Long Run coefficients
+print(dols_multi)
+
+# Create a clean summary table for publication
+# Note: The output includes coefficients for the variables (Beta) and the deterministic part (Delta)
+results_table &lt;- data.frame(
+  Variable    = c("LM2", "LGDP", "LER", "Constant"), 
+  Coefficient = dols_multi$theta,      
+  Std_Error   = dols_multi$sd.theta,   
+  t_Statistic = dols_multi$t.theta,    
+  P_Value     = dols_multi$p.theta     
+)
+
+cat("\n--- Detailed Coefficients &amp; Statistics ---\n")
+print(results_table)
+
+# 5. Post-Estimation Diagnostics
+# ------------------------------------------------------------------------------
+residuals_model &lt;- dols_multi$residuals
+
+cat("\n--- Post-Estimation Diagnostics ---\n")
+
+# A. Normality Test (Jarque-Bera)
+# H0: Residuals are normally distributed
+jb_test &lt;- jarque.bera.test(residuals_model)
+print(jb_test)
+
+# B. Serial Correlation (Ljung-Box)
+# H0: No serial correlation
+lb_test &lt;- Box.test(residuals_model, lag = 4, type = "Ljung-Box")
+print(lb_test)
+
+# C. Cointegration Check (ADF on Residuals)
+# H0: Residuals are Non-Stationary (No Cointegration)
+# H1: Residuals are Stationary (Cointegration exists)
+# significant p-value (&lt; 0.05) confirms cointegration
+adf_check &lt;- adf.test(residuals_model)
+print(adf_check)
+```
+
+---
+# FMOLS
+
+``` r
+# ==============================================================================
+# Multivariate FMOLS Estimation: LCPI ~ LM2 + LGDP + LER
+# ==============================================================================
+
+# 1. Install and Load Required Packages
+# ------------------------------------------------------------------------------
+if(!require(readxl)) install.packages("readxl")
+if(!require(cointReg)) install.packages("cointReg")
+if(!require(tseries)) install.packages("tseries")
+
+library(readxl)
+library(cointReg)
+library(tseries)
+
+# 2. Load and Prepare Data
+# ------------------------------------------------------------------------------
+# Read the Excel file
+data &lt;- read_excel("data.xlsx")
+
+# Define Dependent Variable (Y): Prices (LCPI)
+y_var &lt;- as.matrix(data$LCPI)
+
+# Define Independent Variables (X): Money Supply, Income, Exchange Rate
+x_var &lt;- as.matrix(data[, c("LM2", "LGDP", "LER")])
+
+# 3. Estimate FMOLS Model
+# ------------------------------------------------------------------------------
+# cointRegFM performs the Fully Modified OLS estimation.
+# We use the Bartlett kernel ("ba") and Andrews bandwidth selection ("and")
+# to robustly estimate the long-run covariance matrix needed for the modification.
+
+fmols_model &lt;- cointRegFM(x = x_var, 
+                          y = y_var, 
+                          kernel = "ba", 
+                          bandwidth = "and")
+
+# 4. Print Long Run Estimates (Publishable Format)
+# ------------------------------------------------------------------------------
+cat("\n--- FMOLS Long Run Estimation Results ---\n")
+# Print the standard model output
+print(fmols_model)
+
+# Create a clean summary table for publication
+# Note: The output order is usually Intercept first, followed by variables in order of X
+results_table &lt;- data.frame(
+  Variable    = c("Constant", "LM2", "LGDP", "LER"), 
+  Coefficient = fmols_model$theta,      
+  Std_Error   = fmols_model$sd.theta,   
+  t_Statistic = fmols_model$t.theta,    
+  P_Value     = fmols_model$p.theta     
+)
+
+cat("\n--- Detailed Coefficients &amp; Statistics ---\n")
+print(results_table)
+
+# 5. Post-Estimation Diagnostics
+# ------------------------------------------------------------------------------
+# Extract residuals from the FMOLS model
+residuals_fmols &lt;- fmols_model$residuals
+
+cat("\n--- Post-Estimation Diagnostics ---\n")
+
+# A. Normality Test (Jarque-Bera)
+# H0: Residuals are normally distributed
+jb_test &lt;- jarque.bera.test(residuals_fmols)
+print(jb_test)
+
+# B. Serial Correlation (Ljung-Box)
+# H0: No serial correlation up to lag k
+lb_test &lt;- Box.test(residuals_fmols, lag = 4, type = "Ljung-Box")
+print(lb_test)
+
+# C. Cointegration Verification (ADF on Residuals)
+# H0: Residuals are Non-Stationary (No Cointegration)
+# H1: Residuals are Stationary (Cointegration exists)
+# A p-value &lt; 0.05 confirms the variables are indeed cointegrated.
+adf_check &lt;- adf.test(residuals_fmols)
+print(adf_check)
+```
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script>var slideshow = remark.create({
+  "highlightStyle": "solarized-light",
+  "highlightLanguage": ["r", "css", "yaml"],
+  "highlightLines": true,
+  "countIncrementalSlides": false,
+  "ratio": "16:9",
+  "slideNumberFormat": "<div class=\"slide-number\" style=\"position: absolute; bottom: 1em; right: 2em; font-size: 0.9em; color: #999;\">\n  %current% / %total%\n</div>"
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
